@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -10,6 +10,14 @@ import {
 } from '../src/lib/apps.ts'
 import { renderHomePolicyHtml } from '../src/lib/render-policy.ts'
 import { SITE_BASE } from '../src/lib/site.ts'
+import {
+  applySocialPreview,
+  homePreview,
+  previewForOutput,
+  privacyPreview,
+  renderSocialPreviewTags,
+  type PreviewApp,
+} from '../src/lib/social-preview.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -28,6 +36,15 @@ const logoFile = readdirSync(join(root, 'dist/assets')).find(
 )
 if (!logoFile) throw new Error('Missing GOCIFY logo in dist/assets')
 
+const previewApps: PreviewApp[] = remote.map((app) => ({
+  slug: app.slug,
+  name: app.name,
+  summaryVi: app.summaryVi,
+  summaryEn: app.summaryEn,
+}))
+const homeSlug = filterSafeSlugs([home?.slug || 'gba-pocket'])[0] || 'gba-pocket'
+const homePolicyPreview = privacyPreview(home?.name || 'GBA Pocket', homeSlug)
+
 const html = renderHomePolicyHtml({
   appName: home?.name || 'GBA Pocket',
   updatedOn: home ? formatPolicyDate(home.policyUpdatedOn) : 'August 11, 2026',
@@ -37,6 +54,7 @@ const html = renderHomePolicyHtml({
   cssHref: `${SITE_BASE}/assets/policy.css`,
   logoHref: `${SITE_BASE}/assets/${logoFile}`,
   faviconHref: `${SITE_BASE}/favicon.png`,
+  previewTags: renderSocialPreviewTags(homePolicyPreview, SITE_BASE),
 })
 
 const spa = join(root, 'dist/index.html')
@@ -44,13 +62,15 @@ if (!existsSync(spa)) {
   throw new Error('Missing dist/index.html. Run vite build first.')
 }
 
+const spaHtml = readFileSync(spa, 'utf8')
+writeFileSync(spa, applySocialPreview(spaHtml, homePreview(), SITE_BASE))
+
 for (const relativePath of routeOutputFiles(routeSlugs)) {
   const target = join(root, 'dist', relativePath)
   mkdirSync(dirname(target), { recursive: true })
-  copyFileSync(spa, target)
+  writeFileSync(target, applySocialPreview(spaHtml, previewForOutput(relativePath, previewApps), SITE_BASE))
 }
 
-const homeSlug = filterSafeSlugs([home?.slug || 'gba-pocket'])[0] || 'gba-pocket'
 const policyFile = join(root, 'dist', homeSlug, 'privacy-policy/index.html')
 mkdirSync(dirname(policyFile), { recursive: true })
 writeFileSync(policyFile, html)
@@ -59,7 +79,11 @@ for (const slug of routeSlugs) {
   const target = `${SITE_BASE}/${slug}/privacy-policy/`
   const redirectFile = join(root, 'dist', slug, 'privacy/index.html')
   mkdirSync(dirname(redirectFile), { recursive: true })
-  writeFileSync(redirectFile, privacyRedirect(target))
+  const tags = renderSocialPreviewTags(
+    previewForOutput(`${slug}/privacy-policy/index.html`, previewApps),
+    SITE_BASE,
+  )
+  writeFileSync(redirectFile, privacyRedirect(target, tags))
 }
 mkdirSync(join(root, 'dist/assets'), { recursive: true })
 writeFileSync(
@@ -69,7 +93,7 @@ writeFileSync(
 
 console.log(`Baked privacy policy for ${home?.name || 'GBA Pocket'} and ${routeSlugs.length} app route(s).`)
 
-function privacyRedirect(target: string): string {
+function privacyRedirect(target: string, previewTags: string): string {
   const href = target.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   return `<!DOCTYPE html>
 <html lang="en">
@@ -77,6 +101,7 @@ function privacyRedirect(target: string): string {
   <meta charset="utf-8" />
   <meta http-equiv="refresh" content="0; url=${href}" />
   <link rel="canonical" href="${href}" />
+  ${previewTags}
   <title>Privacy Policy</title>
   <script>location.replace(${JSON.stringify(target)})</script>
 </head>
@@ -88,6 +113,8 @@ function privacyRedirect(target: string): string {
 type RemoteApp = {
   slug: string
   name: string
+  summaryVi: string
+  summaryEn: string
   privacyEn: string
   privacyVi: string
   policyUpdatedOn: string
@@ -121,7 +148,7 @@ async function loadPublishedApps(): Promise<RemoteApp[]> {
   const endpoint = new URL('/rest/v1/apps', url)
   endpoint.searchParams.set(
     'select',
-    'slug,name,privacy_policy_vi,privacy_policy_en,policy_updated_on,is_home_policy',
+    'slug,name,summary_vi,summary_en,privacy_policy_vi,privacy_policy_en,policy_updated_on,is_home_policy',
   )
   endpoint.searchParams.set('is_published', 'eq.true')
 
@@ -136,6 +163,8 @@ async function loadPublishedApps(): Promise<RemoteApp[]> {
   const rows = (await response.json()) as Array<{
     slug: string
     name: string
+    summary_vi: string
+    summary_en: string
     privacy_policy_vi: string
     privacy_policy_en: string
     policy_updated_on: string
@@ -145,6 +174,8 @@ async function loadPublishedApps(): Promise<RemoteApp[]> {
   return rows.map((row) => ({
     slug: row.slug,
     name: row.name,
+    summaryVi: row.summary_vi,
+    summaryEn: row.summary_en,
     privacyEn: row.privacy_policy_en,
     privacyVi: row.privacy_policy_vi,
     policyUpdatedOn: row.policy_updated_on,

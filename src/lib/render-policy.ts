@@ -9,6 +9,7 @@ export type HomePolicyInput = {
   cssHref: string
   logoHref: string
   faviconHref: string
+  previewTags: string
 }
 
 function escapeText(value: string): string {
@@ -26,12 +27,14 @@ export function renderHomePolicyHtml(input: HomePolicyInput): string {
   const cssHref = escapeText(input.cssHref)
   const logoHref = escapeText(input.logoHref)
   const faviconHref = escapeText(input.faviconHref)
+  const previewTags = input.previewTags
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  ${previewTags}
   <title>Privacy Policy — ${name}</title>
   <link rel="icon" type="image/png" href="${faviconHref}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -13,6 +13,7 @@ describe('renderHomePolicyHtml', () => {
       cssHref: '/gocify-apps/assets/policy.css',
       logoHref: '/gocify-apps/assets/gocify-logo.png',
       faviconHref: '/gocify-apps/favicon.png',
+      previewTags: '<meta property="og:title" content="Chính sách quyền riêng tư — GBA Pocket" />',
     })
 
     expect(html).toContain('Privacy Policy — GBA Pocket')
@@ -28,6 +29,7 @@ describe('renderHomePolicyHtml', () => {
     expect(html).toContain('alt="GOCIFY"')
     expect(html).toContain('src="/gocify-apps/assets/gocify-logo.png"')
     expect(html).toContain('href="/gocify-apps/favicon.png"')
+    expect(html).toContain('property="og:title" content="Chính sách quyền riêng tư — GBA Pocket"')
     expect(html).toContain('>VI</button>')
     expect(html).toContain('>EN</button>')
     expect(html).toContain('class="board-clip"')
