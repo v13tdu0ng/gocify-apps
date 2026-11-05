@@ -28,9 +28,10 @@ describe('renderSocialPreviewTags', () => {
     expect(tags).toContain('content="GBA &amp; Pocket"')
     expect(tags).toContain('content="Dữ liệu trên máy."')
     expect(tags).toContain('content="https://v13tdu0ng.github.io/gocify-apps/gba-pocket/"')
-    expect(tags).toContain('content="https://v13tdu0ng.github.io/gocify-apps/og-image.png"')
-    expect(tags).toContain('content="1024"')
-    expect(tags).toContain('content="576"')
+    expect(tags).toContain('content="https://v13tdu0ng.github.io/gocify-apps/og-image.jpg"')
+    expect(tags).toContain('content="image/jpeg"')
+    expect(tags).toContain('content="1200"')
+    expect(tags).toContain('content="630"')
   })
 })
 
@@ -59,15 +60,16 @@ describe('previewForOutput', () => {
 })
 
 describe('applySocialPreview', () => {
-  test('replaces the title and inserts tags before the head closes', () => {
+  test('puts the card tags before the script Messenger stops on', () => {
     const html = applySocialPreview(
-      '<html><head><title>GOCIFY</title></head><body></body></html>',
+      '<html><head><meta name="viewport" content="width=device-width, initial-scale=1" />\n<!--social-preview-->\n<title>GOCIFY</title><script type="module" src="/app.js"></script></head><body></body></html>',
       { title: 'GBA Pocket', description: 'Tóm tắt.', path: '/gba-pocket/' },
       '/gocify-apps',
     )
 
     expect(html).toContain('<title>GBA Pocket</title>')
-    expect(html.indexOf('og:title')).toBeLessThan(html.indexOf('</head>'))
+    expect(html.indexOf('og:title')).toBeLessThan(html.indexOf('<script'))
+    expect(html).not.toContain('<!--social-preview-->')
     expect(html).not.toContain('<title>GOCIFY</title>')
   })
 })

@@ -1,7 +1,8 @@
 export const SITE_ORIGIN = 'https://v13tdu0ng.github.io'
-export const PREVIEW_IMAGE_PATH = '/og-image.png'
-export const PREVIEW_IMAGE_WIDTH = 1024
-export const PREVIEW_IMAGE_HEIGHT = 576
+export const PREVIEW_IMAGE_PATH = '/og-image.jpg'
+export const PREVIEW_IMAGE_WIDTH = 1200
+export const PREVIEW_IMAGE_HEIGHT = 630
+export const PREVIEW_MARKER = '<!--social-preview-->'
 
 const GBA_POCKET_SUMMARY = 'Trình chơi game cầm tay trên Android. Dữ liệu game nằm trên máy của bạn.'
 
@@ -113,8 +114,7 @@ export function renderSocialPreviewTags(preview: SocialPreview, siteBase: string
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
-    `<meta property="og:image:secure_url" content="${image}" />`,
-    `<meta property="og:image:type" content="image/png" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="${PREVIEW_IMAGE_WIDTH}" />`,
     `<meta property="og:image:height" content="${PREVIEW_IMAGE_HEIGHT}" />`,
     `<meta property="og:image:alt" content="GOCIFY" />`,
@@ -127,6 +127,11 @@ export function applySocialPreview(html: string, preview: SocialPreview, siteBas
   const withTitle = html.includes('<title>')
     ? html.replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
     : html
+  if (withTitle.includes(PREVIEW_MARKER)) return withTitle.replace(PREVIEW_MARKER, tags)
+
+  const viewport = /<meta name="viewport"[^>]*>/
+  if (viewport.test(withTitle)) return withTitle.replace(viewport, (match) => `${match}\n  ${tags}`)
+
   const head = withTitle.indexOf('</head>')
   if (head < 0) throw new Error('Missing </head>')
   return `${withTitle.slice(0, head)}  ${tags}\n${withTitle.slice(head)}`
