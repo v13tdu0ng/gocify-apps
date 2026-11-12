@@ -25,9 +25,6 @@ export function CatalogPage({ lang, onLangChange, apps, status }: CatalogPagePro
         <h1>
           <Retype text={t.catalogTitle} />
         </h1>
-        <p className="badge">
-          <Retype text={t.badge} />
-        </p>
       </section>
 
       {status === 'loading' && (

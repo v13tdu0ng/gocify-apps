@@ -1,7 +1,11 @@
 import en from '../../content/home-policy.en.md?raw'
 import vi from '../../content/home-policy.vi.md?raw'
+import ticTacToeEn from '../../content/tic-tac-toe-policy.en.md?raw'
+import ticTacToeVi from '../../content/tic-tac-toe-policy.vi.md?raw'
 import icon from '../assets/gba-pocket.png'
+import ticTacToeIcon from '../assets/tic-tac-toe.png'
 import type { StoreApp } from './apps'
+import { ticTacToe } from './tic-tac-toe'
 
 export const gbaPocketPlayUrl =
   'https://play.google.com/store/apps/details?id=com.sopa.gbapocket&pcampaignid=web_share'
@@ -27,5 +31,34 @@ export function bundledApps(): StoreApp[] {
       screenshots: [],
       isHomePolicy: true,
     },
+    {
+      slug: ticTacToe.slug,
+      name: ticTacToe.name,
+      summaryVi: ticTacToe.summaryVi,
+      summaryEn: ticTacToe.summaryEn,
+      descriptionVi: ticTacToe.descriptionVi,
+      descriptionEn: ticTacToe.descriptionEn,
+      privacyVi: ticTacToeVi,
+      privacyEn: ticTacToeEn,
+      playStoreUrl: null,
+      iconUrl: ticTacToeIcon,
+      apkUrl: null,
+      apkVersion: null,
+      policyUpdatedOn: ticTacToe.policyUpdatedOn,
+      screenshots: [],
+      isHomePolicy: false,
+    },
   ]
+}
+
+export function mergeStoreApps(remote: StoreApp[]): StoreApp[] {
+  const bundled = bundledApps()
+  const bySlug = new Map(bundled.map((app) => [app.slug, app]))
+  const seen = new Set(remote.map((app) => app.slug))
+  const withIcons = remote.map((app) => {
+    const local = bySlug.get(app.slug)
+    if (!local || app.iconUrl) return app
+    return { ...app, iconUrl: local.iconUrl }
+  })
+  return [...withIcons, ...bundled.filter((app) => !seen.has(app.slug))]
 }

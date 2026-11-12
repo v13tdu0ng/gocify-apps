@@ -6,7 +6,11 @@ Cửa hàng app cá nhân, theo kiểu Play Store, kèm privacy policy cho Googl
 
 **Game:** https://v13tdu0ng.github.io/gocify-apps/gba-pocket
 
+**Tic Tac Toe:** https://v13tdu0ng.github.io/gocify-apps/tic-tac-toe
+
 **Policy của GBA Pocket:** https://v13tdu0ng.github.io/gocify-apps/gba-pocket/privacy-policy
+
+**Policy của Tic Tac Toe:** https://v13tdu0ng.github.io/gocify-apps/tic-tac-toe/privacy-policy
 
 Trang chủ là cửa hàng app. Chọn một game thì địa chỉ thêm `/{tên-game}`. Privacy policy của game đó nằm ở `/{tên-game}/privacy-policy`. Policy của GBA Pocket được ghi thành HTML lúc build, để dán vào Play Console. Sửa policy xong thì chạy lại GitHub Action. Thêm app hoặc đổi APK thì cửa hàng thấy ngay.
 

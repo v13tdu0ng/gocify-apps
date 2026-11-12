@@ -14,7 +14,6 @@ export function pickText(lang: Lang, vi: string, en: string): string {
 export const copy = {
   vi: {
     catalogTitle: 'Ứng dụng',
-    badge: 'Xin chào',
     open: 'Khám phá',
     download: 'Tải về',
     playDownload: 'Tải trên Google Play',
@@ -32,7 +31,6 @@ export const copy = {
   },
   en: {
     catalogTitle: 'Apps',
-    badge: 'Hello',
     open: 'Explore',
     download: 'Download',
     playDownload: 'Download on Google Play',

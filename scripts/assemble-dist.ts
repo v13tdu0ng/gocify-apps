@@ -10,6 +10,7 @@ import {
 } from '../src/lib/apps.ts'
 import { renderHomePolicyHtml } from '../src/lib/render-policy.ts'
 import { SITE_BASE } from '../src/lib/site.ts'
+import { ticTacToe } from '../src/lib/tic-tac-toe.ts'
 import {
   applySocialPreview,
   homePreview,
@@ -25,11 +26,15 @@ loadEnv(join(root, '.env'))
 
 const fallbackEn = readFileSync(join(root, 'content/home-policy.en.md'), 'utf8')
 const fallbackVi = readFileSync(join(root, 'content/home-policy.vi.md'), 'utf8')
+const ticTacToeEn = readFileSync(join(root, 'content/tic-tac-toe-policy.en.md'), 'utf8')
+const ticTacToeVi = readFileSync(join(root, 'content/tic-tac-toe-policy.vi.md'), 'utf8')
 
 const remote = await loadPublishedApps()
 const home = resolveHomePolicy(remote)
 const slugs = filterSafeSlugs(remote.map((app) => app.slug))
-const routeSlugs = slugs.length > 0 ? slugs : ['gba-pocket']
+const routeSlugs = filterSafeSlugs(
+  slugs.length > 0 ? [...new Set([...slugs, ticTacToe.slug])] : ['gba-pocket', ticTacToe.slug],
+)
 
 const logoFile = readdirSync(join(root, 'dist/assets')).find(
   (name) => name.startsWith('gocify-logo-') && name.endsWith('.png'),
@@ -42,6 +47,14 @@ const previewApps: PreviewApp[] = remote.map((app) => ({
   summaryVi: app.summaryVi,
   summaryEn: app.summaryEn,
 }))
+if (!previewApps.some((app) => app.slug === ticTacToe.slug)) {
+  previewApps.push({
+    slug: ticTacToe.slug,
+    name: ticTacToe.name,
+    summaryVi: ticTacToe.summaryVi,
+    summaryEn: ticTacToe.summaryEn,
+  })
+}
 const homeSlug = filterSafeSlugs([home?.slug || 'gba-pocket'])[0] || 'gba-pocket'
 const homePolicyPreview = privacyPreview(home?.name || 'GBA Pocket', homeSlug)
 
@@ -74,6 +87,24 @@ for (const relativePath of routeOutputFiles(routeSlugs)) {
 const policyFile = join(root, 'dist', homeSlug, 'privacy-policy/index.html')
 mkdirSync(dirname(policyFile), { recursive: true })
 writeFileSync(policyFile, html)
+
+if (routeSlugs.includes(ticTacToe.slug) && homeSlug !== ticTacToe.slug) {
+  const published = remote.find((app) => app.slug === ticTacToe.slug)
+  const ticPolicy = renderHomePolicyHtml({
+    appName: published?.name || ticTacToe.name,
+    updatedOn: published ? formatPolicyDate(published.policyUpdatedOn) : formatPolicyDate(ticTacToe.policyUpdatedOn),
+    enMarkdown: policyTextOrFallback(published?.privacyEn, ticTacToeEn),
+    viMarkdown: policyTextOrFallback(published?.privacyVi, ticTacToeVi),
+    appsHref: `${SITE_BASE}/`,
+    cssHref: `${SITE_BASE}/assets/policy.css`,
+    logoHref: `${SITE_BASE}/assets/${logoFile}`,
+    faviconHref: `${SITE_BASE}/favicon.png`,
+    previewTags: renderSocialPreviewTags(privacyPreview(published?.name || ticTacToe.name, ticTacToe.slug), SITE_BASE),
+  })
+  const ticPolicyFile = join(root, 'dist', ticTacToe.slug, 'privacy-policy/index.html')
+  mkdirSync(dirname(ticPolicyFile), { recursive: true })
+  writeFileSync(ticPolicyFile, ticPolicy)
+}
 
 for (const slug of routeSlugs) {
   const target = `${SITE_BASE}/${slug}/privacy-policy/`

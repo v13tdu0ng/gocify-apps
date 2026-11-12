@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useParams } from 'react-router'
 import { createClient } from '@supabase/supabase-js'
 import { isSupabaseConfigured, mapAppRow, type AppRow, type StoreApp } from './lib/apps'
-import { bundledApps } from './lib/fallback'
+import { bundledApps, mergeStoreApps } from './lib/fallback'
 import { resolveLang, type Lang } from './lib/i18n'
 import { CatalogPage } from './pages/CatalogPage'
 import { DetailPage } from './pages/DetailPage'
@@ -63,7 +63,7 @@ export function App() {
           setStatus('error')
           return
         }
-        setApps((data as AppRow[]).map((row) => mapAppRow(row, url)))
+        setApps(mergeStoreApps((data as AppRow[]).map((row) => mapAppRow(row, url))))
         setStatus('ready')
       })
   }, [])

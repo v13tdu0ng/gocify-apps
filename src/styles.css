@@ -160,25 +160,6 @@ h1 {
   text-transform: uppercase;
 }
 
-.badge {
-  display: grid;
-  width: 124px;
-  height: 124px;
-  margin: 0;
-  place-items: center;
-  border: var(--border);
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: var(--shadow);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.35rem;
-  line-height: 0.95;
-  text-align: center;
-  text-transform: uppercase;
-  transform: rotate(8deg);
-}
-
 .banner,
 .prose {
   border: var(--border);
@@ -413,7 +394,6 @@ h1 {
 @media (max-width: 800px) {
   .page { padding: 10px; }
   .detail { grid-template-columns: 1fr; }
-  .badge { width: 96px; height: 96px; font-size: 1.05rem; }
   .brand-logo { height: 56px; }
 }
 

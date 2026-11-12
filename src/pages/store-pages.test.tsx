@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, test } from 'vitest'
 import type { StoreApp } from '../lib/apps'
-import { gbaPocketPlayUrl } from '../lib/fallback'
+import { bundledApps, gbaPocketPlayUrl, mergeStoreApps } from '../lib/fallback'
 import type { Lang } from '../lib/i18n'
 import { CatalogPage } from './CatalogPage'
 import { DetailPage } from './DetailPage'
@@ -45,6 +45,20 @@ describe('CatalogPage', () => {
       '/gba-pocket',
     )
     expect(screen.getByText('English summary')).toBeInTheDocument()
+  })
+
+  test('lists Tic Tac Toe next to GBA Pocket', () => {
+    renderAt(<CatalogPage lang="vi" onLangChange={() => {}} apps={bundledApps()} status="ready" />)
+
+    expect(screen.getByRole('link', { name: /Tic Tac Toe/ })).toHaveAttribute('href', '/tic-tac-toe')
+    expect(screen.getByText('Cờ ca-rô cho trẻ từ 6 tuổi. Chơi với máy trên điện thoại, hoặc với người khác qua mạng.')).toBeInTheDocument()
+  })
+
+  test('keeps a published app and adds Tic Tac Toe when the store does not have it yet', () => {
+    const merged = mergeStoreApps([app])
+
+    expect(merged.map((item) => item.slug)).toEqual(['gba-pocket', 'tic-tac-toe'])
+    expect(mergeStoreApps(merged).filter((item) => item.slug === 'tic-tac-toe')).toHaveLength(1)
   })
 
   test('switches the visible summary to Vietnamese', async () => {

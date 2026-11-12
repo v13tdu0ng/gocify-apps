@@ -1,9 +1,12 @@
 import { readFileSync, writeFileSync } from 'node:fs'
+import { ticTacToe } from '../src/lib/tic-tac-toe.ts'
 
 const en = readFileSync('content/home-policy.en.md', 'utf8').trim()
 const vi = readFileSync('content/home-policy.vi.md', 'utf8').trim()
+const ticEn = readFileSync('content/tic-tac-toe-policy.en.md', 'utf8').trim()
+const ticVi = readFileSync('content/tic-tac-toe-policy.vi.md', 'utf8').trim()
 
-const sql = `insert into public.apps (
+const gba = `insert into public.apps (
   slug,
   name,
   summary_vi,
@@ -39,4 +42,50 @@ $policy_en$,
 on conflict (slug) do nothing;
 `
 
-writeFileSync('supabase/seed.sql', sql)
+const tic = `insert into public.apps (
+  slug,
+  name,
+  summary_vi,
+  summary_en,
+  description_vi,
+  description_en,
+  privacy_policy_vi,
+  privacy_policy_en,
+  play_store_url,
+  policy_updated_on,
+  is_published,
+  is_home_policy,
+  sort_order
+) values (
+  '${ticTacToe.slug}',
+  '${ticTacToe.name}',
+  '${ticTacToe.summaryVi}',
+  '${ticTacToe.summaryEn}',
+  '${ticTacToe.descriptionVi}',
+  '${ticTacToe.descriptionEn}',
+  $tic_policy_vi$
+${ticVi}
+$tic_policy_vi$,
+  $tic_policy_en$
+${ticEn}
+$tic_policy_en$,
+  null,
+  '${ticTacToe.policyUpdatedOn}',
+  true,
+  false,
+  1
+)
+on conflict (slug) do update set
+  name = excluded.name,
+  summary_vi = excluded.summary_vi,
+  summary_en = excluded.summary_en,
+  description_vi = excluded.description_vi,
+  description_en = excluded.description_en,
+  privacy_policy_vi = excluded.privacy_policy_vi,
+  privacy_policy_en = excluded.privacy_policy_en,
+  policy_updated_on = excluded.policy_updated_on,
+  is_published = excluded.is_published;
+`
+
+writeFileSync('supabase/seed.sql', `${gba}\n${tic}`)
+writeFileSync('supabase/migrations/002_tic_tac_toe.sql', tic)
