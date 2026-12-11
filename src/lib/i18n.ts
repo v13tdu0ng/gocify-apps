@@ -28,6 +28,7 @@ export const copy = {
     version: 'Phiên bản',
     updated: 'Cập nhật',
     language: 'Ngôn ngữ',
+    contact: 'Liên hệ',
   },
   en: {
     catalogTitle: 'Apps',
@@ -45,5 +46,6 @@ export const copy = {
     version: 'Version',
     updated: 'Updated',
     language: 'Language',
+    contact: 'Contact',
   },
 } as const

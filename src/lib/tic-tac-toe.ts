@@ -8,4 +8,5 @@ export const ticTacToe = {
   descriptionEn:
     'tictoktoe (com.sopa.tictoktoe) is a tic-tac-toe game for children aged 6 and older. You can play against a bot or against another person online.',
   policyUpdatedOn: '2026-11-13',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.sopa.tictoktoe',
 } as const

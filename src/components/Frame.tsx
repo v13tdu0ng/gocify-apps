@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import logo from '../assets/gocify-logo.png'
+import { ContactFab } from './ContactFab'
 import { SlideLink } from './SlideLink'
 import { copy, type Lang } from '../lib/i18n'
 
@@ -77,6 +78,7 @@ export function Frame({ lang, onLangChange, children }: FrameProps) {
           </div>
         </div>
       </div>
+      <ContactFab lang={lang} />
     </div>
   )
 }

@@ -222,8 +222,11 @@ h1 {
   width: 100%;
 }
 
-.card-gba:hover {
-  background-image: linear-gradient(115deg, var(--pink) 0%, var(--yellow) 45%, var(--pink) 100%);
+.card-glow-gba { --glow-a: var(--pink); --glow-b: var(--yellow); }
+.card-glow-ttt { --glow-a: var(--orange); --glow-b: var(--teal); }
+
+.card-glow:hover {
+  background-image: linear-gradient(115deg, var(--glow-a) 0%, var(--glow-b) 45%, var(--glow-a) 100%);
   background-size: 220% 220%;
   animation: card-gradient 2.2s ease infinite;
 }
@@ -391,18 +394,73 @@ h1 {
   outline-offset: 3px;
 }
 
+.contact-fab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  min-width: 58px;
+  height: 58px;
+  padding: 0 13px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.contact-fab-icon { flex: none; }
+
+.contact-fab-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 200ms ease, margin 200ms ease, opacity 160ms ease;
+}
+
+.contact-fab:hover .contact-fab-label,
+.contact-fab:focus-visible .contact-fab-label {
+  max-width: 10em;
+  margin-left: 8px;
+  opacity: 1;
+}
+
+.contact-fab:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.contact-fab:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.page { padding-bottom: 100px; }
+
 @media (max-width: 800px) {
-  .page { padding: 10px; }
+  .page { padding: 10px 10px 92px; }
   .detail { grid-template-columns: 1fr; }
   .brand-logo { height: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .sticker { transition: none; }
-  .card-gba:hover {
+  .sticker,
+  .contact-fab,
+  .contact-fab-label { transition: none; }
+  .contact-fab:hover,
+  .contact-fab:active { transform: none; }
+  .card-glow:hover {
     animation: none;
-    background-image: linear-gradient(115deg, var(--pink), var(--yellow));
+    background-image: linear-gradient(115deg, var(--glow-a), var(--glow-b));
     background-size: 100% 100%;
   }
 }

@@ -10,6 +10,12 @@ import { ticTacToe } from './tic-tac-toe'
 export const gbaPocketPlayUrl =
   'https://play.google.com/store/apps/details?id=com.sopa.gbapocket&pcampaignid=web_share'
 
+// Apps whose detail page shows the big "Download on Google Play" button.
+export const playStoreUrls: Record<string, string> = {
+  'gba-pocket': gbaPocketPlayUrl,
+  [ticTacToe.slug]: ticTacToe.playStoreUrl,
+}
+
 export function bundledApps(): StoreApp[] {
   return [
     {
@@ -40,7 +46,7 @@ export function bundledApps(): StoreApp[] {
       descriptionEn: ticTacToe.descriptionEn,
       privacyVi: ticTacToeVi,
       privacyEn: ticTacToeEn,
-      playStoreUrl: null,
+      playStoreUrl: ticTacToe.playStoreUrl,
       iconUrl: ticTacToeIcon,
       apkUrl: null,
       apkVersion: null,

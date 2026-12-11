@@ -69,7 +69,7 @@ $tic_policy_vi$,
   $tic_policy_en$
 ${ticEn}
 $tic_policy_en$,
-  null,
+  '${ticTacToe.playStoreUrl}',
   '${ticTacToe.policyUpdatedOn}',
   true,
   false,
@@ -83,6 +83,7 @@ on conflict (slug) do update set
   description_en = excluded.description_en,
   privacy_policy_vi = excluded.privacy_policy_vi,
   privacy_policy_en = excluded.privacy_policy_en,
+  play_store_url = excluded.play_store_url,
   policy_updated_on = excluded.policy_updated_on,
   is_published = excluded.is_published;
 `

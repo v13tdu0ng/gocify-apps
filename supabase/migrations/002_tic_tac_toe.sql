@@ -117,7 +117,7 @@ If the app’s data practices change, this policy will be updated and the effect
 
 [code.with.dobby@gmail.com](mailto:code.with.dobby@gmail.com)
 $tic_policy_en$,
-  null,
+  'https://play.google.com/store/apps/details?id=com.sopa.tictoktoe',
   '2026-11-13',
   true,
   false,
@@ -131,5 +131,6 @@ on conflict (slug) do update set
   description_en = excluded.description_en,
   privacy_policy_vi = excluded.privacy_policy_vi,
   privacy_policy_en = excluded.privacy_policy_en,
+  play_store_url = excluded.play_store_url,
   policy_updated_on = excluded.policy_updated_on,
   is_published = excluded.is_published;

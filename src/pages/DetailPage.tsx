@@ -4,7 +4,7 @@ import { AppIcon } from '../components/AppIcon'
 import { Frame } from '../components/Frame'
 import { Retype, RetypeHtml } from '../components/Retype'
 import { formatPolicyDate, type StoreApp } from '../lib/apps'
-import { gbaPocketPlayUrl } from '../lib/bundled-apps'
+import { playStoreUrls } from '../lib/bundled-apps'
 import { copy, pickText, type Lang } from '../lib/i18n'
 import { renderMarkdown } from '../lib/markdown'
 import { SITE_BASE } from '../lib/site'
@@ -56,7 +56,7 @@ export function DetailPage({ lang, onLangChange, status, app }: DetailPageProps)
 
   const summary = pickText(lang, app.summaryVi, app.summaryEn)
   const description = pickText(lang, app.descriptionVi, app.descriptionEn)
-  const playHref = app.slug === 'gba-pocket' ? app.playStoreUrl || gbaPocketPlayUrl : null
+  const playHref = app.slug in playStoreUrls ? app.playStoreUrl || playStoreUrls[app.slug] : null
 
   return (
     <Frame lang={lang} onLangChange={onLangChange}>

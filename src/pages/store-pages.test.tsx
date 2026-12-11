@@ -117,6 +117,22 @@ describe('DetailPage', () => {
     expect(screen.queryByText('No install file yet.')).not.toBeInTheDocument()
   })
 
+  test('sends Tic Tac Toe to Google Play', () => {
+    renderAt(
+      <DetailPage
+        lang="en"
+        onLangChange={() => {}}
+        status="ready"
+        app={{ ...app, slug: 'tic-tac-toe', name: 'Tic Tac Toe', apkUrl: null, playStoreUrl: null }}
+      />,
+    )
+
+    expect(screen.getByRole('link', { name: 'Download on Google Play' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?id=com.sopa.tictoktoe',
+    )
+  })
+
   test('shows a disabled download sticker when the app has no apk', () => {
     renderAt(
       <DetailPage
@@ -138,5 +154,25 @@ describe('PrivacyPage', () => {
 
     expect(screen.getByText('English policy body')).toBeInTheDocument()
     expect(screen.queryByText('Chính sách tiếng Việt')).not.toBeInTheDocument()
+  })
+})
+
+describe('ContactFab', () => {
+  test('shows a contact email link on every page', () => {
+    renderAt(<CatalogPage lang="vi" onLangChange={() => {}} apps={[app]} status="ready" />)
+
+    expect(screen.getByRole('link', { name: 'Liên hệ' })).toHaveAttribute(
+      'href',
+      'mailto:code.with.dobby@gmail.com?subject=GOCIFY',
+    )
+  })
+
+  test('labels the contact link in English', () => {
+    renderAt(<PrivacyPage lang="en" onLangChange={() => {}} status="ready" app={app} />)
+
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      'mailto:code.with.dobby@gmail.com?subject=GOCIFY',
+    )
   })
 })

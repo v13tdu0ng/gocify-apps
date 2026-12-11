@@ -16,6 +16,12 @@ type CatalogPageProps = {
 
 const tones = ['tone-0', 'tone-1', 'tone-2', 'tone-3', 'tone-4']
 
+// Cards that run the moving gradient on hover.
+const glowCards: Record<string, string> = {
+  'gba-pocket': 'card-glow card-glow-gba',
+  'tic-tac-toe': 'card-glow card-glow-ttt',
+}
+
 export function CatalogPage({ lang, onLangChange, apps, status }: CatalogPageProps) {
   const t = copy[lang]
 
@@ -47,7 +53,7 @@ export function CatalogPage({ lang, onLangChange, apps, status }: CatalogPagePro
           {apps.map((app, index) => (
             <li key={app.slug}>
               <SlideLink
-                className={`card ${tones[index % tones.length]}${app.slug === 'gba-pocket' ? ' card-gba' : ''}`}
+                className={`card ${tones[index % tones.length]}${glowCards[app.slug] ? ` ${glowCards[app.slug]}` : ''}`}
                 to={`/${app.slug}`}
               >
                 <AppIcon name={app.name} url={app.iconUrl} />
