@@ -1,5 +1,5 @@
-import en from '../../content/home-policy.en.md?raw'
-import vi from '../../content/home-policy.vi.md?raw'
+import en from '../../content/gba-pocket-policy.en.md?raw'
+import vi from '../../content/gba-pocket-policy.vi.md?raw'
 import ticTacToeEn from '../../content/tic-tac-toe-policy.en.md?raw'
 import ticTacToeVi from '../../content/tic-tac-toe-policy.vi.md?raw'
 import icon from '../assets/gba-pocket.png'

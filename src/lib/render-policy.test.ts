@@ -40,8 +40,8 @@ describe('renderHomePolicyHtml', () => {
 
 describe('bundled GBA Pocket policy', () => {
   test('keeps the contact email and package name from the Play policy', () => {
-    const en = readFileSync('content/home-policy.en.md', 'utf8')
-    const vi = readFileSync('content/home-policy.vi.md', 'utf8')
+    const en = readFileSync('content/gba-pocket-policy.en.md', 'utf8')
+    const vi = readFileSync('content/gba-pocket-policy.vi.md', 'utf8')
 
     const headings = (text: string) => text.match(/^## /gm)?.length ?? 0
 

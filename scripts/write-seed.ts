@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { ticTacToe } from '../src/lib/tic-tac-toe.ts'
 
-const en = readFileSync('content/home-policy.en.md', 'utf8').trim()
-const vi = readFileSync('content/home-policy.vi.md', 'utf8').trim()
+const en = readFileSync('content/gba-pocket-policy.en.md', 'utf8').trim()
+const vi = readFileSync('content/gba-pocket-policy.vi.md', 'utf8').trim()
 const ticEn = readFileSync('content/tic-tac-toe-policy.en.md', 'utf8').trim()
 const ticVi = readFileSync('content/tic-tac-toe-policy.vi.md', 'utf8').trim()
 

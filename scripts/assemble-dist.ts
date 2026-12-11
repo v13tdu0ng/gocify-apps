@@ -24,8 +24,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 loadEnv(join(root, '.env'))
 
-const fallbackEn = readFileSync(join(root, 'content/home-policy.en.md'), 'utf8')
-const fallbackVi = readFileSync(join(root, 'content/home-policy.vi.md'), 'utf8')
+const fallbackEn = readFileSync(join(root, 'content/gba-pocket-policy.en.md'), 'utf8')
+const fallbackVi = readFileSync(join(root, 'content/gba-pocket-policy.vi.md'), 'utf8')
 const ticTacToeEn = readFileSync(join(root, 'content/tic-tac-toe-policy.en.md'), 'utf8')
 const ticTacToeVi = readFileSync(join(root, 'content/tic-tac-toe-policy.vi.md'), 'utf8')
 
@@ -119,7 +119,7 @@ for (const slug of routeSlugs) {
 mkdirSync(join(root, 'dist/assets'), { recursive: true })
 writeFileSync(
   join(root, 'dist/assets/policy.css'),
-  `${readFileSync(join(root, 'src/tokens.css'), 'utf8')}\n${readFileSync(join(root, 'policy/policy.css'), 'utf8')}`,
+  `${readFileSync(join(root, 'src/tokens.css'), 'utf8')}\n${readFileSync(join(root, 'src/policy.css'), 'utf8')}`,
 )
 
 console.log(`Baked privacy policy for ${home?.name || 'GBA Pocket'} and ${routeSlugs.length} app route(s).`)
